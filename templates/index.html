@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Добро пожаловать{% endblock %}
+
+{% block content %}
+{% if g.user %}
+<section class="dashboard">
+    <h2>Добро пожаловать, {{ g.user.username }} ({{ g.user.role }})</h2>
+    <div id="dashboard"></div>
+</section>
+{% else %}
+<section class="welcome">
+    <h2>CRM-система</h2>
+    <p class="hint">Войдите или зарегистрируйтесь, чтобы увидеть свои задачи.</p>
+    <div class="auth-links">
+        <a href="/login" class="btn">Войти</a>
+        <a href="/register" class="btn">Регистрация</a>
+    </div>
+    <div id="dashboard"></div>
+</section>
+{% endif %}
+{% endblock %}

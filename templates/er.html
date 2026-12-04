@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}ER-диаграмма{% endblock %}
+
+{% block content %}
+<section class="docs">
+    <h2>ER-диаграмма CRM-системы</h2>
+    <p class="hint">Сущности: Пользователи, Проекты, Задачи, Комментарии. Связи показаны стрелками.</p>
+
+    <div class="er-diagram" role="img" aria-label="ER-диаграмма: users 1—N projects; projects 1—N tasks; tasks 1—N comments; users 1—N tasks; users 1—N comments">
+        <div class="er-row">
+            <div class="er-entity" id="er-user">
+                <h3>Пользователи (users)</h3>
+                <ul class="er-attrs">
+                    <li>id (PK)</li>
+                    <li>username</li>
+                    <li>email</li>
+                    <li>password_hash</li>
+                    <li>role: admin | manager | worker</li>
+                    <li>created_at</li>
+                </ul>
+            </div>
+
+            <svg class="er-arrow" viewBox="0 0 120 40" aria-hidden="true">
+                <defs>
+                    <marker id="arrow-u-p" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto">
+                        <polygon points="0 0, 10 4, 0 8" fill="#1f2933"/>
+                    </marker>
+                </defs>
+                <line x1="10" y1="20" x2="110" y2="20" stroke="#1f2933" stroke-width="2" marker-end="url(#arrow-u-p)"/>
+            </svg>
+
+            <div class="er-entity" id="er-project">
+                <h3>Проекты (projects)</h3>
+                <ul class="er-attrs">
+                    <li>id (PK)</li>
+                    <li>title</li>
+                    <li>description</li>
+                    <li>manager_id (FK → users.id)</li>
+                    <li>created_at</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="er-row">
+            <svg class="er-arrow" viewBox="0 0 120 40" aria-hidden="true">
+                <defs>
+                    <marker id="arrow-p-t" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto">
+                        <polygon points="0 0, 10 4, 0 8" fill="#1f2933"/>
+                    </marker>
+                </defs>
+                <line x1="10" y1="20" x2="110" y2="20" stroke="#1f2933" stroke-width="2" marker-end="url(#arrow-p-t)"/>
+            </svg>
+
+            <div class="er-entity" id="er-task">
+                <h3>Задачи (tasks)</h3>
+                <ul class="er-attrs">
+                    <li>id (PK)</li>
+                    <li>title</li>
+                    <li>description</li>
+                    <li>status: todo | in_progress | done</li>
+                    <li>deadline</li>
+                    <li>project_id (FK → projects.id)</li>
+                    <li>assignee_id (FK → users.id)</li>
+                    <li>created_at, updated_at</li>
+                </ul>
+            </div>
+
+            <svg class="er-arrow" viewBox="0 0 120 40" aria-hidden="true">
+                <defs>
+                    <marker id="arrow-t-c" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto">
+                        <polygon points="0 0, 10 4, 0 8" fill="#1f2933"/>
+                    </marker>
+                </defs>
+                <line x1="10" y1="20" x2="110" y2="20" stroke="#1f2933" stroke-width="2" marker-end="url(#arrow-t-c)"/>
+            </svg>
+
+            <div class="er-entity" id="er-comment">
+                <h3>Комментарии (comments)</h3>
+                <ul class="er-attrs">
+                    <li>id (PK)</li>
+                    <li>body</li>
+                    <li>task_id (FK → tasks.id)</li>
+                    <li>author_id (FK → users.id)</li>
+                    <li>created_at</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="er-row er-row--cross">
+            <svg class="er-arrow" viewBox="0 0 120 40" aria-hidden="true">
+                <defs>
+                    <marker id="arrow-u-t" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto">
+                        <polygon points="0 0, 10 4, 0 8" fill="#1f2933"/>
+                    </marker>
+                </defs>
+                <line x1="10" y1="20" x2="110" y2="20" stroke="#1f2933" stroke-width="2" marker-end="url(#arrow-u-t)"/>
+            </svg>
+            <svg class="er-arrow" viewBox="0 0 120 40" aria-hidden="true">
+                <defs>
+                    <marker id="arrow-u-c" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto">
+                        <polygon points="0 0, 10 4, 0 8" fill="#1f2933"/>
+                    </marker>
+                </defs>
+                <line x1="10" y1="20" x2="110" y2="20" stroke="#1f2933" stroke-width="2" marker-end="url(#arrow-u-c)"/>
+            </svg>
+        </div>
+    </div>
+
+    <h3>Сводка связей</h3>
+    <ul class="er-summary">
+        <li><strong>users → projects</strong> — один-ко-многим (manager_id)</li>
+        <li><strong>users → tasks</strong> — один-ко-многим (assignee_id)</li>
+        <li><strong>users → comments</strong> — один-ко-многим (author_id)</li>
+        <li><strong>projects → tasks</strong> — один-ко-многим (project_id)</li>
+        <li><strong>tasks → comments</strong> — один-ко-многим (task_id)</li>
+    </ul>
+
+    <p class="hint">Реализация — SQLAlchemy-модели в backend/models/models.py; сидер — backend/seed.py.</p>
+</section>
+{% endblock %}
